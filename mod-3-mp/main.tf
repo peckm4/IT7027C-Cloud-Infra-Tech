@@ -13,6 +13,7 @@ provider "aws" {
 	# LocalStack/Ministack accepts any non-empty credentials.
 	access_key                  = "test"
 	secret_key                  = "test"
+	s3_use_path_style = true
 	skip_credentials_validation = true
 	skip_requesting_account_id  = true
 	skip_metadata_api_check     = true
@@ -37,7 +38,7 @@ resource "aws_sqs_queue" "local_queue" {
     name = "local-cloud-queue"
 }
 
-resource "aws_sqs_queue_policy" "local_queue_policy" {
+resource "aws_sns_topic_subscription" "local_queue_policy" {
     topic_arn = aws_sns_topic.local_updates.arn
     protocol = "sqs"
     endpoint = aws_sqs_queue.local_queue.arn
