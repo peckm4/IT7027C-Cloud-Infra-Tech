@@ -1,28 +1,28 @@
 terraform {
-  required_providers {
-    aws     = { source = "hashicorp/aws" }
-    archive = { source = "hashicorp/archive" }
+    required_providers {
+        aws     = { source = "hashicorp/aws" }
+        archive = { source = "hashicorp/archive" }
 }
+    backend "s3" {
+        bucket = "my-local-cloud-bucket-mp"
+        key = "terraform.tfstate"
+        endpoint = "http://localhost:4566"
+    
+        region = "us-east-1"
+    
+        access_key                  = "test"
+        secret_key                  = "test"
+    
+        skip_credentials_validation = true
+        skip_requesting_account_id  = true
+        skip_metadata_api_check     = true
+        skip_region_validation      = true
+        kip_s3_checksum = true
+
+        use_path_style = true
+    }
 }
 
-backend "s3" {
-    bucket = "my-local-cloud-bucket-mp"
-    key = "terraform.tfstate"
-    endpoint = "http://localhost:4566"
-    
-    region = "us-east-1"
-    
-    access_key                  = "test"
-    secret_key                  = "test"
-    
-    skip_credentials_validation = true
-    skip_requesting_account_id  = true
-    skip_metadata_api_check     = true
-    skip_region_validation      = true
-    skip_s3_checksum = true
-
-    use_path_style = true
-}
 
 
 provider "aws" {
