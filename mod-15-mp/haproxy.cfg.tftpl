@@ -1,0 +1,19 @@
+global
+    log stdout format raw local0
+
+defaults
+    mode http
+    timeout connect 5000ms
+    timeout client 50000ms
+    timeout server 50000ms
+
+frontend http_front
+    bind *:80
+    default_backend web_servers
+
+backend web_servers
+    balance roundrobin
+
+%{ for index, server in backends ~}
+    server web${index + 1} ${server.network_data[0].ip_address}:80 check
+%{ endfor ~}
